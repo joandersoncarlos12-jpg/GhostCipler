@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhostCipler Cloud</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #100d17;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+header {
+    padding: 24px;
+    border-bottom: 1px solid #33263e;
+    font-size: 25px;
+    font-weight: bold;
+}
+header span {
+    color: #a855f7;
+}
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #08070c;
+    border-radius: 14px;
+    border: 1px solid #33263e;
+}
+h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+p {
+    color: #aaa3b5;
+}
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+button, a {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+.download {
+    background: #7337cc;
+}
+.share {
+    background: #292136;
+}
+button:hover, a:hover {
+    filter: brightness(1.2);
+}
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #82788f;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    👻 GhostCipler <span>Cloud</span>
+</header>
+
+<main>
+    <video id="player" controls playsinline></video>
+
+    <h1>Vacilou, nois clipo.</h1>
+    <p>Seus melhores momentos. GhostCipler.</p>
+
+    <div class="buttons">
+        <a id="download" class="download" hidden>
+            Baixar clipe
+        </a>
+        <button class="share" onclick="copiarLink()">
+            Copiar link
+        </button>
+    </div>
+
+    <p id="status"></p>
+</main>
+
+<footer>
+    Powered by GhostCipler © 2026
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const clipe = params.get("v");
+const status = document.getElementById("status");
+
+if (clipe && /^[a-zA-Z0-9_-]+\.mp4$/i.test(clipe)) {
+    const url = "https://files.catbox.moe/" + clipe;
+
+    document.getElementById("player").src = url;
+
+    const download = document.getElementById("download");
+    download.href = url;
+    download.target = "_blank";
+    download.rel = "noopener noreferrer";
+    download.hidden = false;
+} else {
+    status.textContent = "Nenhum clipe carregado.";
+}
+
+async function copiarLink() {
+    try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = "Link copiado!";
+    } catch {
+        status.textContent = "Copie o endereço do navegador.";
+    }
+}
+</script>
+
+</body>
+</html>
